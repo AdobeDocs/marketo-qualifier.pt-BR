@@ -19,9 +19,9 @@ level_v2:
 topic_v2:
   - id: b5520579-b31f-4df7-9281-f0d9f91e2edc
     internal-label: Customer engagement
-source-git-commit: 633ca975d4fe58bdcc84caf633049ae1190b0f56
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '1105'
+source-wordcount: '1172'
 ht-degree: 0%
 ---
 
@@ -110,6 +110,8 @@ As tarefas concluídas, ignoradas e canceladas são finais. Suas ações não es
 ## Sugestões do agente
 
 A guia **[!UICONTROL Sugestões de agente]** lista clientes potenciais recomendados para inscrição usando o conjunto completo de [filtros de direcionamento de Fluxo de Trabalho de Saída](outbound-workflows.md#step-2-configure-targeting-filters) configurados. Para ativar as recomendações, consulte [Fluxos de Trabalho de Saída](outbound-workflows.md).
+
+Clientes potenciais enviados de [!DNL Marketo Engage] com a etapa de fluxo **[!UICONTROL Enviar para o Marketo Qualifier]** também podem aparecer aqui quando corresponderem aos critérios de direcionamento de um Fluxo de Trabalho de Saída. Cada cliente potencial é recomendado somente para seu proprietário no Salesforce ou Microsoft Dynamics 365 CRM conectado. O proprietário analisa e aprova o cliente potencial antes da inscrição e do alcance; o envio de um cliente potencial da Marketo Engage não o inscreve automaticamente. Consulte [Configurar destaques de marketing](marketing-highlights-setup.md).
 
 Para revisar uma sugestão no painel de trabalho, selecione-a:
 

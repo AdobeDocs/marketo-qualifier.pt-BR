@@ -21,9 +21,9 @@ topic_v2:
     internal-label: Artificial intelligence
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: 633ca975d4fe58bdcc84caf633049ae1190b0f56
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '3086'
+source-wordcount: '3140'
 ht-degree: 0%
 ---
 
@@ -98,16 +98,19 @@ Todos os filtros das listas **[!UICONTROL Clientes potenciais]** e **[!UICONTROL
 
 Todos os filtros de direcionamento são salvos com o fluxo de trabalho e aplicados automaticamente ao adicionar prospetos. [As sugestões de agente](tasks.md#agent-suggestions) usam o mesmo conjunto completo de filtros, portanto, os prospetos recomendados correspondem aos seus critérios de direcionamento.
 
-### Inscrever clientes potenciais dos Destaques de marketing automaticamente
+### Obter recomendações dos Destaques de marketing {#automatically-enroll-prospects-from-marketing-highlights}
 
-Um fluxo de trabalho de saída pode avaliar a atividade de Destaques de marketing ao vivo em relação aos critérios de direcionamento. Quando a atividade corresponde, [!DNL Marketo Qualifier] resolve o proprietário do CRM do cliente potencial por email e inscreve o cliente potencial somente em um fluxo de trabalho qualificado que pertença a esse representante.
+Um Fluxo de trabalho de saída pode avaliar leads e atividades de Destaques de marketing em relação aos critérios de direcionamento. Enviar clientes potenciais de um acionador ou de uma Campanha Inteligente em lote com a etapa de fluxo **[!UICONTROL Enviar para a Marketo Qualifier]** em [!DNL Marketo Engage]. Consulte [Configurar destaques de marketing](marketing-highlights-setup.md).
 
-A inscrição automática segue esta sequência:
+Quando os critérios são atendidos, [!DNL Marketo Qualifier] resolve o proprietário do cliente potencial do Salesforce ou Microsoft Dynamics 365 e recomenda o cliente potencial somente para esse representante. Os clientes em potencial não são inscritos automaticamente.
+
+As recomendações seguem esta sequência:
 
 1. Um representante define os critérios de direcionamento do workflow.
-1. A atividade [!DNL Marketo] ao vivo chega para um cliente potencial.
-1. [!DNL Marketo Qualifier] resolve o proprietário do cliente potencial do Salesforce ou do Microsoft Dynamics e avalia a atividade em relação aos fluxos de trabalho qualificados do proprietário.
-1. Quando os critérios forem atendidos, o cliente potencial será inscrito e o alcance externo começará.
+1. Um lead chega aos destaques de marketing de uma campanha inteligente do Marketo Engage.
+1. O Marketo Qualifier corresponde o cliente potencial ao seu proprietário de CRM e avalia o cliente potencial e a atividade em relação aos fluxos de trabalho qualificados do proprietário.
+1. Quando os critérios forem atendidos, o proprietário receberá uma recomendação em **[!UICONTROL Tarefas]** > **[!UICONTROL Sugestões do agente]**.
+1. O proprietário analisa o cliente potencial recomendado e gera emails e, em seguida, [aprova e registra o cliente potencial](#approve-and-enroll-prospects) antes de o alcance externo começar.
 
 Se outro representante já estiver contatando o cliente potencial, [!DNL Marketo Qualifier] exibe um aviso antes do início do alcance duplicado.
 

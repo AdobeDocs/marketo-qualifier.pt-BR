@@ -1,6 +1,6 @@
 ---
 title: Configurar destaques de marketing
-description: Saiba como conectar o Marketo ao Adobe Marketo Qualifier para que os representantes possam visualizar e filtrar prospetos por atividade em tempo real do Marketo em Destaques de marketing.
+description: Saiba como enviar leads do Marketo Engage para o Marketo Qualifier com uma etapa de fluxo de Campanha inteligente e obter recomendações de destaques de marketing para análise.
 feature: Agentic AI, Sales Insights, Account Journeys
 role: Admin
 product_v2:
@@ -21,30 +21,63 @@ level_v2:
 topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
-source-git-commit: fcdc5d36cbb1500cf984e1439291aa8dbf17b72b
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '680'
-ht-degree: 3%
+source-wordcount: '1011'
+ht-degree: 2%
 ---
 
 # Configurar destaques de marketing
 
-Destaques de marketing mostra a atividade [!DNL Marketo] ativa de cada cliente potencial, como aberturas e cliques de email, visitas à Web e preenchimentos de formulário. Este artigo explica como conectar sua instância [!DNL Marketo] para que a atividade flua para dentro.
+Envie clientes potenciais de [!DNL Adobe Marketo Engage] para [!DNL Adobe Marketo Qualifier] adicionando a etapa de fluxo **[!UICONTROL Enviar para o Marketo Qualifier]** para uma Campanha Inteligente. Os representantes veem os clientes potenciais e a atividade que os enviou em **[!UICONTROL Clientes potenciais]** > **[!UICONTROL Destaques de marketing]**.
+
+A etapa de fluxo funciona com ambos os tipos de Campanha inteligente:
+
+* **Campanhas de acionamento** enviam engajamento conforme ocorre, como aberturas e cliques de email, cliques em links, preenchimentos de formulário e visitas a páginas da Web.
+* **Campanhas em lote** enviam clientes em potencial qualificados sempre que a campanha é executada.
+
+Quando um cliente potencial corresponde a um critério de direcionamento de um Fluxo de trabalho de saída, a Marketo Qualifier recomenda o cliente potencial ao seu proprietário no CRM conectado. O representante responsável revisa e aprova o cliente potencial antes da inscrição e do alcance. Os clientes em potencial não são inscritos automaticamente.
+
+Marketing Highlights está disponível em todas as regiões de produção: América do Norte, EMEA e Austrália.
+
+## Antes de começar {#before-you-begin}
+
+Confirme esses pré-requisitos antes de adicionar a etapa de fluxo:
+
+* Um administrador do Marketo ativou o **[!UICONTROL Enviar para o Marketo Qualifier]** para sua instância do Marketo Engage no **[!UICONTROL Administrador]**.
+* O Marketo Qualifier está [conectado ao Salesforce ou ao Microsoft Dynamics 365](getting-started.md#connect-your-crm), portanto, cada cliente potencial pode corresponder ao seu proprietário de CRM.
 
 >[!IMPORTANT]
 >
->A conclusão desta instalação requer acesso à Adobe Developer Console e ao **[!UICONTROL Administrador]** em [!DNL Marketo]. Trabalhe com seu contato da Adobe e com seu administrador do [!DNL Marketo] para concluir as quatro partes abaixo.
+>A etapa de fluxo **[!UICONTROL Enviar para o Marketo Qualifier]** não requer um webhook, URL de ponto de extremidade ou credenciais de API. Você não precisa de acesso à Adobe Developer Console para usá-la. Se a etapa de fluxo não estiver disponível, entre em contato com o administrador do Marketo.
 
-A instalação tem quatro partes:
+## Enviar clientes em potencial com uma campanha inteligente {#send-leads-with-a-smart-campaign}
 
-* Parte A: Criar credenciais de API na Adobe Developer Console.
-* Parte B: Obtenha seus identificadores e endpoint do Adobe Marketo Qualifier.
-* Parte C: Configurar um webhook no [!DNL Marketo Engage].
-* Parte D: adicionar o webhook a um acionador de Campanha inteligente.
+Use uma Campanha inteligente existente ou crie uma para os clientes potenciais e as atividades que deseja enviar.
 
-Após a conclusão da instalação, os usuários verão e filtrarão esta atividade em **[!UICONTROL Clientes potenciais]** > **[!UICONTROL Destaques de marketing]**.
+1. Na Marketo Engage, abra uma Campanha Inteligente ou selecione **[!UICONTROL Atividades de Marketing]** > **[!UICONTROL Novo]** > **[!UICONTROL Campanha Inteligente]** para criar uma.
+1. Na guia **[!UICONTROL Smart List]**, defina quais clientes em potencial se qualificarão.
 
-## Parte A: Criar credenciais de API {#part-a-create-api-credentials}
+   * Para uma campanha de acionador, adicione acionadores para as atividades que deseja enviar, como **[!UICONTROL Página da Web de Visitas]**, **[!UICONTROL Link de Cliques na Página da Web]** ou **[!UICONTROL Link de Cliques no Email]**.
+   * Para uma campanha em lote, adicione filtros para os clientes potenciais que deseja enviar.
+
+1. Na guia **[!UICONTROL Fluxo]**, adicione a etapa de fluxo **[!UICONTROL Enviar para o Marketo Qualifier]**.
+1. Ative a campanha de acionador ou execute ou agende a campanha em lote.
+1. No Marketo Qualifier, abra **[!UICONTROL Clientes potenciais]** > **[!UICONTROL Destaques de marketing]** para analisar os clientes potenciais e suas atividades.
+
+   A atividade mostra como um cliente potencial chegou, por exemplo **[!UICONTROL Adicionado da Campanha em Lote]**.
+
+Clientes potenciais que correspondem a um critério de direcionamento de Fluxo de trabalho de saída são recomendados somente ao proprietário do CRM. Para examinar as recomendações, abra **[!UICONTROL Tarefas]** > **[!UICONTROL Sugestões do agente]**. Consulte [Obter recomendações dos Destaques do Marketing](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights) e [Sugestões do agente](tasks.md#agent-suggestions).
+
+## Configurações de webhook existentes {#existing-webhook-setups}
+
+As instruções a seguir descrevem a configuração anterior do webhook. Eles não são necessários para a etapa de fluxo **[!UICONTROL Enviar para o Marketo Qualifier]**. Se sua organização já usar um webhook, trabalhe com o administrador do Marketo e o contato da Adobe antes de alterar essa configuração.
+
++++Instruções de configuração do Webhook
+
+Estas instruções exigem acesso à Adobe Developer Console e ao **[!UICONTROL Administrador]** no Marketo Engage.
+
+### Parte A: Criar credenciais de API {#part-a-create-api-credentials}
 
 Essas credenciais permitem que o [!DNL Marketo] se autentique com segurança no Marketo Qualifier.
 
@@ -66,7 +99,7 @@ Para criar as credenciais:
 >
 >Mantenha o segredo do cliente privado. Tratá-la como uma senha e não enviá-la por email. Use o canal seguro aprovado da sua organização para compartilhá-lo com quem configurar o webhook.
 
-## Parte B: Coletar endpoint e identificadores {#part-b-gather-your-endpoint-and-identifiers}
+### Parte B: Coletar endpoint e identificadores {#part-b-gather-your-endpoint-and-identifiers}
 
 Você precisa de três valores para a [Parte C](#part-c-configure-the-marketo-webhook):
 
@@ -84,7 +117,7 @@ Você precisa de três valores para a [Parte C](#part-c-configure-the-marketo-we
 
 Se você não tiver certeza da sua região, ID imsOrg ou nome da sandbox, o contato da Adobe poderá confirmá-los.
 
-## Parte C: Configurar o webhook do Marketo {#part-c-configure-the-marketo-webhook}
+### Parte C: Configurar o webhook do Marketo {#part-c-configure-the-marketo-webhook}
 
 Para criar o webhook:
 
@@ -171,7 +204,7 @@ Para criar o webhook:
 
 1. Selecione **[!UICONTROL Salvar]**.
 
-## Parte D: Adicionar o webhook a um acionador de Campanha inteligente {#part-d-add-the-webhook-to-a-trigger-smart-campaign}
+### Parte D: Adicionar o webhook a um acionador de Campanha inteligente {#part-d-add-the-webhook-to-a-trigger-smart-campaign}
 
 Adicione uma etapa de fluxo do **[!UICONTROL Webhook de chamada]** para acionar uma Campanha Inteligente, existente ou nova. Os acionadores da Smart List nessa campanha decidem quais atividades são enviadas para o Marketo Qualifier.
 
@@ -183,6 +216,8 @@ Para adicionar o webhook:
 1. Ative a Campanha inteligente.
 
 A atividade dessa Campanha inteligente agora flui para o Marketo Qualifier. Os representantes veem e filtram esta atividade em **[!UICONTROL Clientes potenciais]** > **[!UICONTROL Destaques de marketing]**.
+
++++
 
 >[!MORELIKETHIS]
 >

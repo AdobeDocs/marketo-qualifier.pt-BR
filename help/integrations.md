@@ -25,9 +25,9 @@ level_v2:
 topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
-source-git-commit: df256cf271296b82fab2ed10725a0d6bd165e05b
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '1530'
+source-wordcount: '1517'
 ht-degree: 1%
 ---
 
@@ -186,7 +186,7 @@ Quando a sincronização de atividades está desativada, o Marketo Qualifier con
 
 Os Destaques de marketing permitem que os representantes encontrem e priorizem clientes potenciais por meio do envolvimento ativo de [!DNL Marketo], como aberturas e cliques de email. Consulte [Filtrar por destaques de marketing](prospects.md#filter-by-marketing-highlights).
 
-Um administrador conclui uma configuração única que conecta o [!DNL Marketo] ao Marketo Qualifier para a organização e a sandbox relevantes. A instalação abrange a criação de credenciais de API no Adobe Developer Console, a configuração de um webhook no [!DNL Marketo] e a adição desse webhook a um acionador de Campanha Inteligente. Consulte [Configurar destaques de marketing](marketing-highlights-setup.md) para ver as etapas completas.
+Adicione a etapa de fluxo **[!UICONTROL Enviar para o Marketo Qualifier]** a um gatilho ou lote de Campanha Inteligente em [!DNL Marketo Engage] para enviar clientes potenciais qualificados, sem webhook ou credenciais de API para configuração. Consulte [Configurar destaques de marketing](marketing-highlights-setup.md) para ver os pré-requisitos e as etapas.
 
 Marketing Highlights está disponível em todas as regiões de produção: América do Norte, EMEA e Austrália.
 
