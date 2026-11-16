@@ -9,15 +9,16 @@ product_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: f7b2d254601b6dd9a00513dae850ae22a5480b87
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '768'
+source-wordcount: '821'
 ht-degree: 10%
 ---
 # Notas de versão do [!DNL Adobe Marketo Qualifier]
 
 ## Versão de novembro de 2026
 
+* Envie clientes potenciais de [!DNL Marketo Engage] para [!DNL Marketo Qualifier] adicionando a etapa de fluxo **[!UICONTROL Enviar para o Marketo Qualifier]** para qualquer gatilho ou lote do Smart Campaign, sem webhook ou credenciais de API para configurar. Clientes potenciais que correspondem a um Fluxo de trabalho de saída são recomendados ao proprietário para análise. [Saiba mais](marketing-highlights-setup.md).
 * Descreva quem você deseja alcançar em linguagem simples e transforme-o em cliente potencial do CRM e filtros de contato, use cada filtro de Clientes potenciais e Contatos no direcionamento de Fluxo de trabalho de saída e visualize os clientes potenciais correspondentes antes de salvar. [Saiba mais](outbound-workflows.md#step-2-configure-targeting-filters).
 * Filtre clientes potenciais por vários valores de uma só vez em campos de texto, como Título do trabalho e Email, com até cinco valores por filtro. [Saiba mais](prospects.md#filter-and-find-prospects).
 * Revise, edite e envie respostas de rascunho de IA para respostas de prospecto diretamente de um fluxo de trabalho de saída ou rejeite rascunhos que não se encaixem. [Saiba mais](outbound-workflows.md#review-and-send-ai-draft-replies).
@@ -43,7 +44,7 @@ Esta versão inclui:
 
 * Exiba [!DNL Marketo Sales Insights] e dados de agente no plug-in do CRM inserido e adicione prospetos a [!DNL Marketo Qualifier]. [Saiba mais](admin-settings.md#crm-mcp-and-the-embedded-plugin).
 * Priorize clientes potenciais do CRM com melhores opções, Minha lista de observação, atividade da Web, envolvimento de email e atividade de webinário. [Saiba mais](admin-settings.md#prioritize-leads-in-the-crm-plugin).
-* Inscrever automaticamente clientes potenciais em Fluxos de Trabalho de Saída quando a atividade [!DNL Marketo] ativa corresponder aos critérios do fluxo de trabalho. [Saiba mais](home.md#automatically-enroll-prospects-from-marketing-highlights).
+* Obtenha recomendações para clientes potenciais cuja atividade [!DNL Marketo] corresponde aos critérios de direcionamento de um Fluxo de Trabalho de Saída. O representante responsável revisa e aprova clientes potenciais antes da inscrição e do alcance. [Saiba mais](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights).
 * Revise o contexto do cliente potencial, exporte a lista de clientes potenciais e exiba os resumos de pessoa da IA em [!DNL Marketo Optimizer] instâncias do Prime e do Ultimate. [Saiba mais](prospects.md#review-prospect-context-and-export-the-list).
 * Revise e aprove emails de clientes potenciais gerados da fila de tarefas e responda com sugestões de agente durante um Fluxo de trabalho de saída. [Saiba mais](tasks.md).
 

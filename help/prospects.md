@@ -26,9 +26,9 @@ level_v2:
 topic_v2:
   - id: fd2e3797-f2ea-4b36-a9af-52acf5e90513
     internal-label: Customer profiles
-source-git-commit: 633ca975d4fe58bdcc84caf633049ae1190b0f56
+source-git-commit: adcfe279f38ca319589612820351c48af750bad9
 workflow-type: tm+mt
-source-wordcount: '1033'
+source-wordcount: '1058'
 ht-degree: 1%
 ---
 
@@ -40,7 +40,7 @@ Para exibir os clientes em potencial e os contatos que você pode acessar, selec
 
 * **[!UICONTROL Clientes potenciais]** clientes potenciais atribuídos a você no CRM conectado.
 * **[!UICONTROL Contatos]** Contatos atribuídos a você no CRM conectado, com sua conta associada. Os detalhes de contato também incluem o nome do proprietário. Esses detalhes estão disponíveis para o Salesforce e o Microsoft Dynamics 365.
-* **[!UICONTROL Destaques de marketing]** clientes potenciais com atividade de Marketo ao vivo, como aberturas ou cliques de email.
+* **[!UICONTROL Destaques de marketing]** clientes potenciais enviados pelo acionador da Marketo Engage ou por campanhas inteligentes em lote, incluindo engajamento, como aberturas ou cliques de email.
 * **[!UICONTROL Lista de pessoas]** Clientes potenciais que você importa ou adiciona manualmente.
 
 ## Revisar contexto de cliente potencial e exportar a lista
@@ -97,16 +97,16 @@ Também é possível filtrar contatos por campos da conta associada, como setor,
 
 ### Filtrar por destaques de marketing
 
-Revise e priorize clientes potenciais pelo envolvimento ativo de [!DNL Marketo], como atividade de email, visitas da Web e preenchimentos de formulário. O engajamento aparece em tempo quase real, à medida que acontece.
+Revise e priorize clientes potenciais enviados de [!DNL Marketo Engage], incluindo atividade de email, visitas da Web e preenchimentos de formulário. As campanhas acionadoras enviam o engajamento conforme ocorre, e as campanhas em lote enviam leads qualificados sempre que são executadas.
 
 Para filtrar clientes potenciais por Realces de marketing:
 
 1. Selecione **[!UICONTROL Filtro]**.
 1. Adicione um filtro de Destaques de marketing e defina o tipo de atividade, a campanha ou outros atributos para se concentrar no envolvimento importante.
 
-Cada cliente potencial mostra sua atividade [!DNL Marketo] mais recente junto com o histórico recente.
+Cada cliente potencial mostra sua atividade [!DNL Marketo] mais recente junto com o histórico recente. A atividade pode mostrar como um cliente potencial chegou, por exemplo **[!UICONTROL Adicionado da Campanha em Lote]**.
 
-Os destaques de marketing estão disponíveis em todas as regiões de produção. Um administrador conclui uma instalação única que conecta o [!DNL Marketo] ao Marketo Qualifier. Consulte [Configurar destaques de marketing](integrations.md#turn-on-marketo-engagement-filtering).
+Os destaques de marketing estão disponíveis em todas as regiões de produção. Para enviar clientes em potencial com a etapa de fluxo **[!UICONTROL Enviar para o Marketo Qualifier]**, consulte [Configurar destaques de marketing](marketing-highlights-setup.md).
 
 ## Revisar detalhes do cliente potencial
 
