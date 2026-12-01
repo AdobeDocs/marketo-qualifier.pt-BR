@@ -22,9 +22,9 @@ level_v2:
 topic_v2:
   - id: aa2f3246-cb95-4b30-8899-fdf7d73550cc
     internal-label: Reporting
-source-git-commit: fcdc5d36cbb1500cf984e1439291aa8dbf17b72b
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '404'
+source-wordcount: '477'
 ht-degree: 0%
 ---
 
@@ -60,7 +60,7 @@ A guia **[!UICONTROL Emails]** informa sobre o volume e a eficácia do email:
 
 * **Blocos**: a taxa de abertura e a taxa de cliques, mostradas por padrão para que o desempenho seja comparável em campanhas de volume diferente. Para exibir contagens brutas de emails enviados, abertos, clicados e respondidos, selecione o botão de alternância.
 * **Gráfico de tendências de emails semanais**: atividade de email por semana.
-* Tabela de desempenho de email por representante.
+* Tabela de desempenho de email por representante. Pesquise na tabela um membro da equipe para encontrar os resultados de email sem percorrer a lista completa.
 
 A Marketo Qualifier atribui status separados a respostas e rejeições fora do escritório para que você possa diferenciá-las do envolvimento do cliente potencial.
 
@@ -80,7 +80,11 @@ A guia **[!UICONTROL Tarefas]** informa sobre alcance manual:
 * **Gráfico de tendências de métricas de campanha**: KPIs de campanha durante o período selecionado.
 * Tabela **[!UICONTROL Campanhas]**: email, reunião, chamada e atividade de mensagem do LinkedIn para cada campanha. Para visualizar os detalhes de nível representativo de uma campanha, expanda sua linha.
 
-Consulte [Reserva da reunião](outbound-workflows.md#meeting-booking) para saber como as reservas são geradas.
+## Reuniões agendadas
+
+**[!UICONTROL Reuniões reservadas]** conta reservas feitas nas páginas de reserva pessoais dos representantes, incluindo reservas por meio de links encaminhados. Cada reserva é vinculada ao Workflow de saída e ao representante por trás dela. Se um cliente potencial encaminhar o email de um representante e um colega reservar por meio do link, a reserva será contada para esse representante.
+
+Consulte [Reserva de reunião](outbound-workflows.md#meeting-booking) para obter a experiência de reserva e a lista de reuniões reservadas.
 
 >[!MORELIKETHIS]
 >

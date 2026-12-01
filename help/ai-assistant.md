@@ -22,9 +22,9 @@ level_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: ab54d20ccc80d88c3592d89c9f43feeb062ed82c
+source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
 workflow-type: tm+mt
-source-wordcount: '754'
+source-wordcount: '738'
 ht-degree: 1%
 ---
 
@@ -64,9 +64,9 @@ Use o AI Chat para estes tipos de tarefas:
 
 ## Pergunte ao bate-papo de IA em todos os dados conectados
 
-O AI Chat pode responder a perguntas no [!DNL Marketo Qualifier], CRM, [!DNL Marketo], [!DNL Marketo Optimizer] e dados de inteligência da empresa. Faça uma pergunta em linguagem simples para pesquisar informações ou recuperar contexto. Essas pesquisas de dados conectados leem e relatam seus dados; elas não criam, editam ou iniciam programas ou campanhas.
+O AI Chat pode responder a perguntas no [!DNL Marketo Qualifier], CRM, [!DNL Marketo], [!DNL Marketo Optimizer] e dados de inteligência da empresa. Faça uma pergunta para pesquisar informações ou recuperar contexto. Essas pesquisas de dados conectados leem e relatam seus dados; elas não criam, editam ou iniciam programas ou campanhas.
 
-Estes são alguns exemplos de prompts. Quanto mais específico você estiver no prompt, mais focados serão os resultados.
+Estes são alguns exemplos de prompts. Quanto mais específico for o seu prompt, mais focados serão os resultados.
 
 Clientes potenciais e contas:
 
@@ -113,10 +113,10 @@ Inteligência da empresa:
 ### Escopo e limites atuais
 
 * Pesquisas de dados conectados leem e relatam seus dados. Eles não criam um programa, não iniciam uma campanha nem editam um registro do CRM.
-* No [Público-alvo inteligente (Beta)](smart-audience.md), o chat dá suporte a ações na lista de públicos-alvo, incluindo salvar uma lista, adicionar colunas de informações, filtrar e priorizar contas e clientes potenciais e adicionar clientes potenciais selecionados a um Fluxo de Trabalho de Saída existente. Isso não grava no CRM nem substitui a revisão e a aprovação de email.
+* No [Público-alvo inteligente (Beta)](smart-audience.md), o chat dá suporte a ações na lista de públicos-alvo, como salvar, filtrar e adicionar leads a um Fluxo de Trabalho de Saída existente. Essa ação não grava no CRM nem substitui a revisão e a aprovação de email.
 * O AI Chat pesquisa informações; não é uma ferramenta de relatório. Ele não cria análises ou tendências ao longo do tempo no estilo [!DNL Marketo], como a integridade do email para o trimestre ou uma lista de clientes potenciais criados nos últimos 10 dias. Use relatórios nativos [!DNL Marketo] para essas tarefas.
 
-## Respostas terrestres no seu manual
+## Basear as respostas no seu manual
 
 Para usar o manual do [Centro de Conhecimento](admin-settings.md#knowledge-center), consulte o Centro de Conhecimento na sua pergunta. Por exemplo:
 

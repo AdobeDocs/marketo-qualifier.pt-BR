@@ -19,9 +19,9 @@ level_v2:
 topic_v2:
   - id: b5520579-b31f-4df7-9281-f0d9f91e2edc
     internal-label: Customer engagement
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '1172'
+source-wordcount: '1225'
 ht-degree: 0%
 ---
 
@@ -75,6 +75,8 @@ Duas ações estão disponíveis no cabeçalho do painel de trabalho:
 
 * **[!UICONTROL Marcar como concluído]**—Use esta ação depois de fazer a chamada, enviar o InMail ou revisar os emails. A fila avança para a próxima tarefa.
 * **[!UICONTROL Ignorar]** — Use esta ação quando não puder concluir a etapa, mas quiser manter o cliente potencial no Fluxo de Trabalho de Saída. O cliente potencial avança para a próxima etapa de cadência.
+
+Quando a [sincronização de atividade](integrations.md#configure-activity-sync-outbound-mapping) está ativada, marcar a conclusão de uma chamada telefônica ou tarefa do LinkedIn InMail registra automaticamente uma **[!UICONTROL Chamada Telefônica de Vendas]** ou uma **[!UICONTROL Atividade do LinkedIn de Vendas]** na pessoa correspondente em [!DNL Marketo Engage]. A atividade inclui o nome do Fluxo de trabalho de saída, o representante e as notas de chamada para o conteúdo do InMail. Não é necessário registrar a atividade separadamente.
 
 As tarefas de Telefonema e InMail do LinkedIn podem ser ignoradas automaticamente se permanecerem abertas além do limite configurado. Um salto automático avança o cliente potencial pela cadência e não afeta os pontos de contato de email agendados.
 

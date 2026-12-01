@@ -9,15 +9,22 @@ product_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '821'
-ht-degree: 10%
+source-wordcount: '1069'
+ht-degree: 9%
 ---
 # Notas de versão do [!DNL Adobe Marketo Qualifier]
 
 ## Versão de novembro de 2026
 
+* Mostrar detalhes do contato vinculado de cada cliente potencial na lista de clientes potenciais, filtrar clientes potenciais por campos de contato e conta e personalizar emails para clientes potenciais com tokens de contato e conta. [Saiba mais](prospects.md#show-contact-details-in-the-leads-list).
+* Selecione prospetos em massa ao adicioná-los a um fluxo de trabalho de saída ou aprovar seus emails. Use a tecla Shift para selecionar um intervalo ao adicionar prospetos. [Saiba mais](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
+* Reuniões reservadas, LinkedIn InMails e chamadas telefônicas de Fluxos de Trabalho de Saída agora aparecem como atividades em [!DNL Marketo Engage], para que os profissionais de marketing possam usá-las em Smart Lists, acionadores e relatórios. [Saiba mais](integrations.md#configure-activity-sync-outbound-mapping).
+* Descreva as contas de público-alvo inteligente (Beta) com seus próprios campos de conta do CRM, incluindo campos personalizados e valores de lista de opções da sua organização, como Setor. [Saiba mais](smart-audience.md#describe-and-preview-accounts).
+* Procure por membros da equipe na guia Emails do desempenho de saída para encontrar rapidamente os resultados de email de um representante. [Saiba mais](performance.md#emails-tab).
+* Os clientes potenciais agora reservam reuniões em sua própria página de reserva no [!DNL Adobe Marketo Qualifier], com horários abertos em seu calendário do Outlook ou do Google exibidos no fuso horário. O link da reserva é adicionado aos e-mails de divulgação para você, cada reserva é contada, incluindo reservas de e-mails encaminhados e reuniões reservadas são listadas em um local. [Saiba mais](outbound-workflows.md#meeting-booking).
+* Os campos do CRM vinculados a outro registro, como Proprietário, Criado por, Campanha e Conta pai, agora mostram o nome do registro em listas de prospetos, em páginas de prospecto e na personalização de email. Os administradores podem tornar campos vinculados e campos de número filtráveis, para que os representantes possam filtrar clientes potenciais por nome, filtrar contatos pelos registros vinculados da conta e filtrar por números, como Não. de funcionários. [Saiba mais](prospects.md#filter-and-find-prospects).
 * Envie clientes potenciais de [!DNL Marketo Engage] para [!DNL Marketo Qualifier] adicionando a etapa de fluxo **[!UICONTROL Enviar para o Marketo Qualifier]** para qualquer gatilho ou lote do Smart Campaign, sem webhook ou credenciais de API para configurar. Clientes potenciais que correspondem a um Fluxo de trabalho de saída são recomendados ao proprietário para análise. [Saiba mais](marketing-highlights-setup.md).
 * Descreva quem você deseja alcançar em linguagem simples e transforme-o em cliente potencial do CRM e filtros de contato, use cada filtro de Clientes potenciais e Contatos no direcionamento de Fluxo de trabalho de saída e visualize os clientes potenciais correspondentes antes de salvar. [Saiba mais](outbound-workflows.md#step-2-configure-targeting-filters).
 * Filtre clientes potenciais por vários valores de uma só vez em campos de texto, como Título do trabalho e Email, com até cinco valores por filtro. [Saiba mais](prospects.md#filter-and-find-prospects).
