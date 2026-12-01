@@ -4,9 +4,9 @@ description: Saiba como usar o Público-alvo inteligente (Beta) para criar lista
 feature: Agentic AI, Sales Insights, Account Journeys
 role: User
 badgeBeta: label="Beta" type="Informative"
-source-git-commit: 633ca975d4fe58bdcc84caf633049ae1190b0f56
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '1313'
+source-wordcount: '1351'
 ht-degree: 1%
 ---
 
@@ -46,6 +46,9 @@ Sua solicitação pode incluir estes critérios:
 | Propriedade | Suas contas atribuídas a um proprietário nomeado |
 | Canal de processamento | Contas com ou sem uma oportunidade aberta, sujeitas aos [limites da Salesforce](#current-scope-and-limits) |
 | Detalhes da conta | Nome, site ou domínio e número da conta |
+| Seus campos de conta do CRM | Campos personalizados e os valores da lista de opções de sua organização, como os valores usados no Setor |
+
+Para o Salesforce e o Microsoft Dynamics 365, as descrições da conta usam os campos de conta do CRM da própria organização, incluindo campos personalizados. Use os valores da lista de opções que sua organização usa, mesmo que sejam diferentes dos nomes comuns do setor.
 
 Outros exemplos de solicitações incluem:
 
@@ -152,7 +155,6 @@ A adição de clientes em potencial não substitui a análise e a aprovação de
 Durante a Beta, lembre-se dos seguintes limites:
 
 * Solicite uma coluna ou um sinal por solicitação.
-* O público-alvo inteligente usa campos de conta padrão do CRM. Não há suporte para campos personalizados do CRM.
 * Não há suporte para a filtragem por produtos de uma conta.
 * Para o Salesforce, não está disponível encontrar contas que tenham uma oportunidade aberta. Encontrar contas sem oportunidade em aberto funciona com ambos os CRMs.
 * Para o Salesforce, as solicitações sobre contratação para uma função específica, como representantes de vendas, não estão disponíveis.

@@ -26,22 +26,36 @@ level_v2:
 topic_v2:
   - id: fd2e3797-f2ea-4b36-a9af-52acf5e90513
     internal-label: Customer profiles
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
 workflow-type: tm+mt
-source-wordcount: '1058'
-ht-degree: 1%
+source-wordcount: '1339'
+ht-degree: 0%
 ---
 
 # Clientes potenciais
 
 Para exibir os clientes em potencial e os contatos que você pode acessar, selecione **[!UICONTROL Clientes potenciais]** na navegação à esquerda. Use a lista para examinar o status de cada cliente potencial e a atividade mais recente.
 
+Os campos do CRM vinculados a registros como Proprietário, Criado por, Campanha ou Conta pai mostram o nome do registro vinculado.
+
 ![Tabela de clientes potenciais exibindo o status do cliente potencial e a última atividade para gerenciamento de clientes potenciais](./assets/prospects.png){width="800" zoomable="yes"}
 
-* **[!UICONTROL Clientes potenciais]** clientes potenciais atribuídos a você no CRM conectado.
-* **[!UICONTROL Contatos]** Contatos atribuídos a você no CRM conectado, com sua conta associada. Os detalhes de contato também incluem o nome do proprietário. Esses detalhes estão disponíveis para o Salesforce e o Microsoft Dynamics 365.
+* **[!UICONTROL Clientes potenciais]** clientes potenciais atribuídos a você no CRM conectado, incluindo detalhes do contato vinculado de cada cliente potencial, quando disponível.
+* **[!UICONTROL Contatos]** Contatos atribuídos a você no CRM conectado, incluindo sua conta associada. Os detalhes de contato também incluem o nome do proprietário. Esses detalhes estão disponíveis para o Salesforce e o Microsoft Dynamics 365.
 * **[!UICONTROL Destaques de marketing]** clientes potenciais enviados pelo acionador da Marketo Engage ou por campanhas inteligentes em lote, incluindo engajamento, como aberturas ou cliques de email.
 * **[!UICONTROL Lista de pessoas]** Clientes potenciais que você importa ou adiciona manualmente.
+
+## Mostrar detalhes do contato na lista de clientes potenciais
+
+A lista **[!UICONTROL Clientes potenciais]** pode mostrar detalhes do contato vinculado de cada cliente potencial ao lado de campos de cliente potencial. Esses detalhes incluem o nome do contato, email, cargo, telefone, proprietário, datas de criação e atualização e campos mapeados pelo administrador.
+
+1. Na lista **[!UICONTROL Clientes potenciais]**, abra **[!UICONTROL Exibir configurações]**.
+1. Mostrar e reordenar as colunas de contato necessárias.
+1. Para matizar as colunas de contatos de forma que sejam fáceis de distinguir das colunas de cliente potencial, selecione **[!UICONTROL Realçar colunas dos Contatos]**.
+
+As colunas de contato que compartilham um nome com uma coluna de cliente potencial são rotuladas com sua origem, como **[!UICONTROL Cargo (Contato)]**.
+
+Os detalhes de contato vinculados estão disponíveis para Salesforce e Microsoft Dynamics 365. No Salesforce, os detalhes de contato estão disponíveis para clientes potenciais que foram convertidos em um contato.
 
 ## Revisar contexto de cliente potencial e exportar a lista
 
@@ -91,9 +105,15 @@ Nas listas **[!UICONTROL Clientes Potenciais]** e **[!UICONTROL Contatos]**, fil
 
 Os administradores também podem disponibilizar campos do CRM mapeados como filtros. Em **[!UICONTROL Configurações de Administração]**, ative **[!UICONTROL Filtrável]** para cada campo que os usuários usam para localizar prospetos. Consulte [Mapear campos do CRM](integrations.md#map-crm-fields-inbound-mapping).
 
+Os campos compatíveis incluem campos que se vinculam a outro registro e campos de número do CRM. O filtro de campos vinculados pelo nome do registro, por exemplo **[!UICONTROL Campanha]** contém `Webinar` ou **[!UICONTROL Criado por]** é `Jane`. Use campos de número, como **[!UICONTROL Não. de Funcionários]**, para restringir clientes potenciais por tamanho de empresa ou outras contagens. Combine essas condições com outros filtros do CRM ou use-as em [Direcionamento do Fluxo de Trabalho de Saída](outbound-workflows.md#step-2-configure-targeting-filters).
+
+Na lista **[!UICONTROL Clientes potenciais]**, você pode filtrar por campos do contato e da conta vinculados de um cliente potencial e combiná-los com filtros de cliente potencial. O administrador escolhe quais campos de contato e conta podem ser filtrados, usando os mesmos mapeamentos de campo da lista **[!UICONTROL Contatos]**.
+
 Em **[!UICONTROL Meus Contatos da Oportunidade]**, você também pode filtrar contatos por campos de suas oportunidades associadas, como estágio, tipo e data de fechamento. Os campos de oportunidade têm rótulos como **[!UICONTROL Estágio (Oportunidade)]**, que os distingue dos campos de contato. O administrador controla quais campos de oportunidade estão disponíveis como filtros.
 
 Também é possível filtrar contatos por campos da conta associada, como setor, região ou tipo de conta. O administrador escolhe quais campos de conta podem ser filtrados. Combine filtros de conta, contato e oportunidade para localizar, por exemplo, contatos com uma função específica em contas de um setor específico. A filtragem de campo de conta está disponível para Salesforce e Microsoft Dynamics 365, e os mesmos campos podem ser usados em [Direcionamento de Fluxo de Trabalho de Saída](outbound-workflows.md#step-2-configure-targeting-filters).
+
+Os campos de conta podem incluir registros vinculados, como **[!UICONTROL Criado por]** da conta. A filtragem de contatos pelos registros vinculados da conta está disponível nas exibições **[!UICONTROL Todos]**, **[!UICONTROL Meus Contatos]** e **[!UICONTROL Meus Contatos de Oportunidade]**.
 
 ### Filtrar por destaques de marketing
 
@@ -110,7 +130,7 @@ Os destaques de marketing estão disponíveis em todas as regiões de produção
 
 ## Revisar detalhes do cliente potencial
 
-Para abrir o perfil de um cliente potencial, selecione-o. Revise os sinais importantes antes de entrar em contato com:
+Para abrir o perfil de um cliente potencial, selecione-o. Analise as informações relevantes antes de entrar em contato com o cliente potencial:
 
 * **Resumo da pessoa de IA** — um instantâneo escrito por IA do cliente potencial ou contato e seu envolvimento recente. Use o resumo para entender a pessoa rapidamente antes de revisar atividades individuais. Os resumos da pessoa de IA estão disponíveis em instâncias que executam o [!DNL Marketo Optimizer] Prime ou o Ultimate.
 * **Lista de atividades** — Uma lista cronológica que mostra os últimos 90 dias de atividade de marketing.
@@ -121,10 +141,10 @@ Para abrir o perfil de um cliente potencial, selecione-o. Revise os sinais impor
 
 Além do resumo da pessoa de IA permanente, você pode gerar uma reunião preparada sob medida para uma chamada futura específica a partir da guia **[!UICONTROL Pesquisa de reunião]**, ao lado de **[!UICONTROL Pesquisa de conta]**.
 
-O Meeting Prep combina pesquisas na Web sobre o cliente potencial e sua empresa com evidências de estudos de caso sobre clientes de mesmo nível que usam o produto que você está vendendo. Os pontos de discussão do estudo de caso podem incluir resultados mensuráveis do cliente. As fontes são combinadas em um resumo, com os pontos de discussão classificados por relevância. Cada ponto de discussão identifica se vem de estudos de caso, pesquisa na web ou ambos. Se nenhuma evidência de estudo de caso relevante estiver disponível, o preparo da reunião usa pesquisa na Web.
+O Meeting Prep combina pesquisas na Web sobre o cliente potencial e sua empresa com evidências de estudos de caso sobre clientes de mesmo nível que usam o produto que você está vendendo. Os pontos de discussão do estudo de caso podem incluir resultados mensuráveis do cliente. As fontes são combinadas em um breve, classificando pontos de discussão por relevância. Cada ponto de discussão identifica se vem de estudos de caso, pesquisa na web ou ambos. Se nenhuma evidência de estudo de caso relevante estiver disponível, o preparo da reunião usa pesquisa na Web.
 
 * **Baseado em meta** — Se o cliente potencial estiver inscrito em um Fluxo de Trabalho de Saída em execução, selecione-o. O preparo se alinha à meta do Fluxo de trabalho de saída, como reservar uma reunião ou reengajar o cliente potencial.
-* **Personalizar prompt**—Digite o que você deseja preparar, por exemplo `Focus on renewal risk` ou `Prepare for a technical deep dive with their IT lead`. O preparo corresponde ao seu prompt. A opção de prompt personalizado está disponível sempre que o cliente potencial não está em um Fluxo de trabalho de saída em execução.
+* **Prompt personalizado** — Insira o tópico para o qual deseja se preparar, por exemplo `Focus on renewal risk` ou `Prepare for a technical deep dive with their IT leader`. O preparo corresponde ao seu prompt. A opção de prompt personalizado está disponível sempre que o cliente potencial não está em um Fluxo de trabalho de saída em execução.
 
 O resumo continua seguindo a meta do Fluxo de trabalho de saída ou o prompt personalizado que você escolher. A forma como você gera o preparo da reunião não é alterada.
 

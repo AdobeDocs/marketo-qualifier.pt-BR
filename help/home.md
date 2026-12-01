@@ -21,9 +21,9 @@ level_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: df256cf271296b82fab2ed10725a0d6bd165e05b
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '553'
+source-wordcount: '555'
 ht-degree: 17%
 ---
 
@@ -39,7 +39,7 @@ O aplicativo faz parte da família de produtos [!DNL Marketo], juntamente com [!
 * **Crie listas de destino com [Público-alvo inteligente (Beta)](smart-audience.md)** descrevendo contas em linguagem simples, adicionando dados de CRM e sinais de crescimento e revisando clientes em potencial pontuados para um Fluxo de Trabalho de Saída.
 * **Crie fluxos de trabalho de saída orientados por metas** nos quais a IA proponha uma cadência e rascunhos de emails personalizados para cada cliente potencial.
 * **Processar alcance em uma fila** para chamadas telefônicas, LinkedIn InMails e revisões de email.
-* **Reserve reuniões automaticamente** conectando seu calendário e inserindo um link de reserva pessoal em seu calendário.
+* **Reserve reuniões automaticamente** conectando seu calendário. Seu link de reserva pessoal é adicionado aos emails de divulgação para você.
 * **Informe o alcance da IA com seus próprios materiais** criando um manual no Centro de Conhecimento.
 * **Faça perguntas no idioma natural** com o Bate-papo de IA, que usa os dados do CRM, do engajamento e da Central de Conhecimento.
 * **Acompanhe o desempenho de alcance** com relatórios de email e de agendamento de reunião.

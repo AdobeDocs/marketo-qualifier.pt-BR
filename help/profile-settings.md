@@ -19,10 +19,10 @@ level_v2:
 topic_v2:
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: ab54d20ccc80d88c3592d89c9f43feeb062ed82c
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '396'
-ht-degree: 3%
+source-wordcount: '451'
+ht-degree: 2%
 ---
 
 # Configurações do perfil
@@ -36,8 +36,7 @@ Na navegação à esquerda, expanda **[!UICONTROL Configuração]** e selecione 
 Na guia **[!UICONTROL Configurações de email]**, configure suas conexões de email.
 
 * **[!UICONTROL Conexões de email]** — Selecione Microsoft Outlook ou Google e siga o processo de entrada. Consulte [Conectar-se ao Outlook](integrations.md#connect-outlook) para obter o acesso que você aprova e o caminho de aprovação do administrador, se necessário.
-* **[!UICONTROL Assinatura de email]** — Adicione ou atualize a assinatura usada nos emails gerados. Inclua o link da sua [reserva de reunião](outbound-workflows.md#meeting-booking) para que os clientes potenciais possam agendar horários com você.
-* **[!UICONTROL Link de reserva da reunião]** - Envie um convite de reunião dentro de seus emails. Obtém a URL da reunião.
+* **[!UICONTROL Assinatura de email]** — Adicione ou atualize a assinatura usada nos emails gerados.
 
 ### Contexto de redação do email
 
@@ -59,11 +58,15 @@ Por padrão, os rascunhos usam um contexto de estilo doméstico, de modo que os 
 
 ## Configuração do calendário
 
-Na guia **[!UICONTROL Configuração do calendário]**, defina o fuso horário e a disponibilidade.
+Conectar um calendário configura sua página de reserva pessoal e o link de reserva no [!DNL Adobe Marketo Qualifier]. Os clientes potenciais verão seus horários abertos em seu próprio fuso horário. O Marketo Qualifier adiciona o link de reserva aos emails de alcance geral, para que você não precise criar ou colar um URL de agendamento.
 
-* **[!UICONTROL Conexão do calendário]**—Selecione **[!UICONTROL Conectar]** e siga o processo de entrada da Microsoft.
-* **[!UICONTROL Email de confirmação da reunião]** — Defina o assunto e o corpo do email de confirmação que um cliente potencial recebe após reservar uma reunião.
+Na guia **[!UICONTROL Configuração do calendário]**, conecte o calendário e configure as preferências da reunião.
+
+* **[!UICONTROL Conexão de calendário]**—Selecione **[!UICONTROL Conectar-se ao Outlook]** ou **[!UICONTROL Conectar-se ao Google]** e siga o processo de entrada.
+* **[!UICONTROL Email de confirmação da reunião]** — Defina o assunto e o corpo do email de confirmação que um cliente potencial recebe após reservar uma reunião. Para adicionar um link Equipes à reunião, selecione **[!UICONTROL Incluir link de reunião do Microsoft Teams]**.
 * **[!UICONTROL Preferências]** — Defina a duração padrão da reunião e o buffer entre reuniões.
+
+Os horários de abertura seguem as configurações de [Disponibilidade do calendário](#calendar-availability). Para obter a experiência de reserva de cliente potencial e como as reservas são registradas, consulte [Reserva da reunião](outbound-workflows.md#meeting-booking).
 
 Se você desconectar seu calendário:
 
@@ -75,8 +78,8 @@ Se você desconectar seu calendário:
 
 A disponibilidade de seu calendário no Adobe Marketo Qualifier é baseada em duas entradas:
 
-* Seu calendário de trabalho conectado, como Outlook ou Gmail
-* As regras de disponibilidade e intervalo de tempo na **[!UICONTROL Configuração do calendário]**
+* Seu calendário conectado do Outlook ou Google
+* As regras de disponibilidade e intervalo de tempo na **[!UICONTROL Disponibilidade do calendário]**
 
 O Marketo Qualifier lê o status de disponibilidade, não os detalhes do evento, do calendário conectado. Ele combina esse status com suas regras para determinar os intervalos de tempo que os clientes potenciais podem reservar.
 

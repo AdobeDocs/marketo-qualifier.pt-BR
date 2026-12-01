@@ -25,10 +25,10 @@ level_v2:
 topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: f8c7c9fa4c2f55360bf4521a3dc6b901af985ac0
 workflow-type: tm+mt
-source-wordcount: '1517'
-ht-degree: 1%
+source-wordcount: '1770'
+ht-degree: 0%
 ---
 
 # Integrações
@@ -150,7 +150,7 @@ O mapeamento de entrada controla quais campos do CRM o Marketo Qualifier importa
    | Entidade | Onde os campos aparecem |
    | --- | --- |
    | **[!UICONTROL Clientes Potenciais]** | A guia **[!UICONTROL Pessoa]** de um cliente potencial. |
-   | **[!UICONTROL Contatos]** | O registro de contato. |
+   | **[!UICONTROL Contatos]** | O registro de contato. Os campos de contato mapeados também podem ser exibidos como colunas na lista **[!UICONTROL Clientes potenciais]**. |
    | **[!UICONTROL Contas]** | A guia **[!UICONTROL Conta]**. Consulte [Contas](accounts.md). |
    | **[!UICONTROL Oportunidades]** | Os detalhes da oportunidade da conta. |
 
@@ -158,19 +158,35 @@ O mapeamento de entrada controla quais campos do CRM o Marketo Qualifier importa
 1. Na etapa **[!UICONTROL Adicionar campo]**, para importar campos do CRM, procure por e selecione-os. Em seguida, para continuar, selecione **[!UICONTROL Avançar]**. Cada campo mostra seu **[!UICONTROL Nome para exibição]**, **[!UICONTROL Nome do campo]** e **[!UICONTROL Tipo de dados]**.
 1. Para as seções **[!UICONTROL Clientes Potenciais]**, **[!UICONTROL Contatos]**, **[!UICONTROL Contas]** e **[!UICONTROL Oportunidades]**, ative a opção **[!UICONTROL Filtrável]** para cada campo que os representantes precisam na lista [Clientes Potenciais](prospects.md#filter-and-find-prospects) ou na [Segmentação de Fluxo de Trabalho de Saída](outbound-workflows.md#step-2-configure-targeting-filters).
 
-   Um campo não pode se tornar filtrável se o tipo de dados não for compatível com a filtragem ou se já estiver sendo usado em outra seção.
+   Os tipos suportados incluem campos vinculados a outro registro CRM, como Proprietário, Criado por, Campanha ou Conta principal, e campos de número, como Não. de funcionários. Um campo não pode se tornar filtrável se o tipo de dados não for compatível com a filtragem ou se já estiver sendo usado em outra seção.
 
    Os campos de conta filtráveis permitem que os representantes filtrem contatos por atributos de conta associados, como setor, região ou tipo de conta. Eles podem combinar filtros de conta, contato e oportunidade para definir quais contatos são qualificados para um Fluxo de trabalho de saída. A filtragem de campo de conta está disponível para Salesforce e Microsoft Dynamics 365.
+
+   Campos de conta e contato filtráveis também estão disponíveis na lista **[!UICONTROL Clientes potenciais]**. Os representantes podem combinar esses campos com filtros de lead para encontrar leads pelos detalhes do contato e da conta vinculados. Os mesmos mapeamentos de campo são compatíveis com as listas de Clientes potenciais e Contatos.
 
    Em **[!UICONTROL Meus Contatos da Oportunidade]**, os campos de oportunidade filtráveis aparecem como colunas separadas com rótulos como **[!UICONTROL Preparo (Oportunidade)]**. O sufixo distingue atributos de oportunidade de campos no contato associado.
 
 1. Na etapa **[!UICONTROL Visualizar]**, confirme sua seleção e selecione **[!UICONTROL Adicionar]**.
 
+Os campos vinculados a outro registro do CRM mostram o nome do registro vinculado em listas de clientes potenciais, em páginas de clientes potenciais e em tokens de personalização do CRM em emails.
+
 Para alterar uma seção posteriormente, selecione **[!UICONTROL Editar]** no cartão de seção. Para remover uma seção, selecione **[!UICONTROL Remover]** no cartão de seção. Para remover um campo individual, selecione a ação de exclusão na linha de campo. Confirme cada remoção.
 
 ## Configurar a sincronização de atividades (mapeamento de saída) {#configure-activity-sync-outbound-mapping}
 
-A sincronização de atividades grava atividades de alcance da Marketo Qualifier no seu CRM e no Marketo. As atividades de email enviado, aberto, clicado e respondido incluem o nome do Fluxo de trabalho de saída. Os representantes podem ver as atividades no CRM, enquanto as equipes de marketing podem usar as atividades do Marketo na pontuação de clientes potenciais e nas linhas do tempo de engajamento.
+A sincronização de atividades grava atividades de alcance da Marketo Qualifier no seu CRM e [!DNL Marketo Engage]. As atividades de email enviado, aberto, clicado e respondido incluem o nome do Fluxo de trabalho de saída. Reuniões reservadas, LinkedIn InMails e chamadas telefônicas de fluxos de trabalho de saída também são gravadas no **[!UICONTROL Log de atividades]** da pessoa correspondente no Marketo Engage:
+
+| Atividade | Quando é gravado |
+| --- | --- |
+| **[!UICONTROL Reunião de Vendas Reservada]** | Um cliente potencial registra uma reunião por meio do link de reserva de um representante. |
+| **[!UICONTROL Atividade de Vendas do LinkedIn]** | Um representante marca a conclusão de uma tarefa do LinkedIn In InMail. |
+| **[!UICONTROL Telefonema de Vendas]** | Um representante marca a conclusão de uma tarefa de telefonema. |
+
+Essas atividades de vendas incluem o nome, o representante e os detalhes do Fluxo de trabalho de saída, como horário da reunião, conteúdo do InMail ou notas de chamada. Eles são registrados automaticamente em segundo plano, sem nenhuma ação extra para os representantes, e estão disponíveis em todas as regiões de produção: América do Norte, EMEA e Austrália.
+
+Os profissionais de marketing podem usar as atividades em acionadores e filtros de Smart List, campanhas, pontuação e relatórios. Por exemplo, use o filtro **[!UICONTROL Reunião de Vendas Reservada]** para localizar pessoas que reservaram uma reunião de vendas de um Fluxo de Trabalho de Saída específico nos últimos 30 dias. As atividades de reunião também têm um gatilho **[!UICONTROL Reunião de Vendas de Livros]** e um filtro **[!UICONTROL Reunião de Vendas Não Reservada]**.
+
+Para configurar a sincronização de atividades:
 
 1. No cartão do CRM conectado, selecione **[!UICONTROL Gerenciar]**.
 1. Abra a guia **[!UICONTROL Mapeamento de saída]**.

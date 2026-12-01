@@ -21,9 +21,9 @@ topic_v2:
     internal-label: Artificial intelligence
   - id: beb7a3c1-66ab-4786-b879-7621375b3c40
     internal-label: Email marketing
-source-git-commit: adcfe279f38ca319589612820351c48af750bad9
+source-git-commit: 2185b47c53a2382dc2e6baa8bf62bb3118c4410a
 workflow-type: tm+mt
-source-wordcount: '3140'
+source-wordcount: '3496'
 ht-degree: 0%
 ---
 
@@ -58,12 +58,12 @@ As seções a seguir explicam como criar um fluxo de trabalho de saída, revisar
 
 ## Criar um fluxo de trabalho de saída
 
-A experiência de configuração compacta organiza a configuração do fluxo de trabalho em torno da meta, do direcionamento, dos pontos de contato e das configurações. Use a navegação de seção para se mover entre elas. Depois de salvar o fluxo de trabalho, adicione prospetos para gerar seus emails.
+A experiência de configuração compacta organiza a configuração do fluxo de trabalho em torno da meta, do direcionamento, dos pontos de contato e das configurações. Use a navegação de seção para se mover entre elas. Para gerar emails, salve o fluxo de trabalho e adicione prospetos.
 
 1. Na navegação à esquerda, selecione **[!UICONTROL Fluxos de trabalho de saída]**.
 1. Na guia **[!UICONTROL Procurar]**, selecione **[!UICONTROL + Criar Fluxo de Trabalho de Saída]** no canto superior direito.
 
-Os administradores podem atribuir o Fluxo de trabalho de saída a um colega de equipe, em vez de a eles mesmos. Antes de iniciar o fluxo de trabalho, selecione **[!UICONTROL Atribuir usuário]** na lista suspensa e escolha o colega de equipe.
+Os administradores podem atribuir o Fluxo de trabalho de saída a um colega de equipe, em vez de atribuir ao administrador. Antes de iniciar o fluxo de trabalho, selecione **[!UICONTROL Atribuir usuário]** na lista suspensa e escolha o usuário atribuído.
 
 ### Definir sua meta {#step-1-define-your-goal}
 
@@ -76,13 +76,13 @@ A meta define o resultado pretendido e orienta o direcionamento, a cadência e a
 
 Declarar um resultado específico na meta. Por exemplo, digite `Book a 15-minute discovery call with marketing leaders evaluating campaign automation` em vez de `Promote campaign automation`.
 
-A IA preserva os requisitos na meta exatamente nos pontos de contato gerados. Inclua frases exatas, linhas de abertura ou fechamento necessárias, sessões e datas nomeadas ou uma estrutura específica quando o conteúdo gerado precisar preservá-las.
+A IA preserva os requisitos de meta exatamente nos pontos de contato gerados. Inclua frases exatas, linhas de abertura ou fechamento necessárias, sessões e datas nomeadas ou uma estrutura específica quando o conteúdo gerado precisar preservá-las.
 
 ### Configurar filtros de direcionamento {#step-2-configure-targeting-filters}
 
 Os filtros de direcionamento definem quais clientes potenciais são qualificados. Ao adicionar prospetos posteriormente, somente os prospetos que correspondem a esses filtros são exibidos na lista de seleção.
 
-Descreva os clientes em potencial ou contatos do CRM que deseja acessar em linguagem simples. Por exemplo, digite `Contacts with open opportunities closing in the next 30 days` ou use um prompt de exemplo interno para começar. [!DNL Adobe Marketo Qualifier] converte a descrição em filtros que você pode revisar e editar antes de salvar. Se parte da descrição não puder ser convertida em um filtro, ela será sinalizada para que você possa revisar a condição, em vez de deixá-la de fora sem saber.
+Descreva os clientes em potencial ou contatos do CRM que deseja acessar em linguagem simples. Por exemplo, digite `Contacts with open opportunities closing in the next 30 days` ou use um prompt de exemplo incorporado. [!DNL Adobe Marketo Qualifier] converte a descrição em filtros que você pode revisar e editar antes de salvar. Se parte da descrição não puder ser convertida em um filtro, ela será sinalizada para que você possa revisar a condição, em vez de deixá-la de fora sem saber.
 
 O construtor de filtros usa a mesma experiência que os [filtros de Destaques de Marketing](prospects.md#filter-by-marketing-highlights) na página de clientes potenciais. Use-a para adicionar, editar ou limpar condições.
 
@@ -94,7 +94,7 @@ O construtor de filtros usa a mesma experiência que os [filtros de Destaques de
 
 O direcionamento pode usar o tipo de atividade, a pontuação, a classificação e outros atributos disponíveis. Combine os critérios com [!DNL AND] ou [!DNL OR] e use operadores como &quot;é igual a&quot;, &quot;contém&quot;, &quot;maior que&quot;, &quot;menor que&quot; e &quot;entre&quot;.
 
-Todos os filtros das listas **[!UICONTROL Clientes potenciais]** e **[!UICONTROL Contatos]** podem ser usados no direcionamento, incluindo campos de conta, campos de oportunidade, status de Fluxo de Trabalho de Saída e categorias de contato, como **[!UICONTROL Meus Contatos de Oportunidade]**. Os administradores escolhem quais campos do CRM podem ser filtrados em [mapeamento de entrada](integrations.md#map-crm-fields-inbound-mapping).
+Todos os filtros das listas **[!UICONTROL Clientes potenciais]** e **[!UICONTROL Contatos]** podem ser usados no direcionamento, incluindo campos de conta, oportunidade, registro vinculado e número, status do fluxo de trabalho e categorias de contato. Os administradores escolhem quais campos do CRM podem ser filtrados em [mapeamento de entrada](integrations.md#map-crm-fields-inbound-mapping).
 
 Todos os filtros de direcionamento são salvos com o fluxo de trabalho e aplicados automaticamente ao adicionar prospetos. [As sugestões de agente](tasks.md#agent-suggestions) usam o mesmo conjunto completo de filtros, portanto, os prospetos recomendados correspondem aos seus critérios de direcionamento.
 
@@ -102,15 +102,15 @@ Todos os filtros de direcionamento são salvos com o fluxo de trabalho e aplicad
 
 Um Fluxo de trabalho de saída pode avaliar leads e atividades de Destaques de marketing em relação aos critérios de direcionamento. Enviar clientes potenciais de um acionador ou de uma Campanha Inteligente em lote com a etapa de fluxo **[!UICONTROL Enviar para a Marketo Qualifier]** em [!DNL Marketo Engage]. Consulte [Configurar destaques de marketing](marketing-highlights-setup.md).
 
-Quando os critérios são atendidos, [!DNL Marketo Qualifier] resolve o proprietário do cliente potencial do Salesforce ou Microsoft Dynamics 365 e recomenda o cliente potencial somente para esse representante. Os clientes em potencial não são inscritos automaticamente.
+Quando os critérios são atendidos, [!DNL Marketo Qualifier] resolve o proprietário do cliente potencial do Salesforce ou Microsoft Dynamics 365 e recomenda o cliente potencial somente para o representante atribuído. Os clientes em potencial não são inscritos automaticamente.
 
 As recomendações seguem esta sequência:
 
-1. Um representante define os critérios de direcionamento do workflow.
+1. O representante define os critérios de direcionamento do fluxo de trabalho.
 1. Um lead chega aos destaques de marketing de uma campanha inteligente do Marketo Engage.
 1. O Marketo Qualifier corresponde o cliente potencial ao seu proprietário de CRM e avalia o cliente potencial e a atividade em relação aos fluxos de trabalho qualificados do proprietário.
-1. Quando os critérios forem atendidos, o proprietário receberá uma recomendação em **[!UICONTROL Tarefas]** > **[!UICONTROL Sugestões do agente]**.
-1. O proprietário analisa o cliente potencial recomendado e gera emails e, em seguida, [aprova e registra o cliente potencial](#approve-and-enroll-prospects) antes de o alcance externo começar.
+1. Quando os critérios forem atendidos, o proprietário atribuído receberá uma recomendação em **[!UICONTROL Tarefas]** > **[!UICONTROL Sugestões do agente]**.
+1. O proprietário atribuído analisa o cliente potencial recomendado e gera emails e, em seguida, [aprova e registra o cliente potencial](#approve-and-enroll-prospects) antes do início do alcance externo.
 
 Se outro representante já estiver contatando o cliente potencial, [!DNL Marketo Qualifier] exibe um aviso antes do início do alcance duplicado.
 
@@ -122,9 +122,15 @@ Os pontos de contato usam um layout de sequência que facilita a verificação d
 
 ![Pontos de contato](assets/create-workflow-touchpoints.png){width="800" zoomable="yes"}
 
-Para ler o prompt, expanda um ponto de contato de email. O prompt orienta a IA durante a gravação do email de cada cliente potencial, incluindo o tom, o comprimento, o foco e o call to action.
+Para ler o prompt, expanda um ponto de contato de email. O prompt orienta a IA durante a gravação do email de cada cliente potencial, incluindo o tom, o comprimento, o foco e o CTA.
 
-Digitar uma barra `/` exibe a lista de tokens definidos que você pode usar para personalizar o email.
+Para inserir um campo no assunto ou corpo do email, selecione **[!UICONTROL Personalizar]** no editor de email. Os tokens do CRM e do Marketo preenchem os valores de cliente potencial, com texto de fallback opcional para valores ausentes.
+
+Para leads, tokens de contato e conta, use os registros vinculados do lead. Por exemplo, use um token de título de trabalho do contato para personalizar o email de um lead com a função do contato vinculado. O seletor de tokens identifica o objeto de origem para que você possa distinguir campos de cliente potencial, contato e conta com o mesmo nome.
+
+Os tokens do CRM para campos vinculados a outro registro inserem o nome desse registro, como o nome da campanha, em vez da respectiva ID.
+
+Para inserir o link de reserva, selecione **[!UICONTROL Reserva da reunião]** e insira o texto do link. Deixe o texto vazio para mostrar **[!UICONTROL Marcar uma reunião]**. Consulte [Reserva da reunião](#meeting-booking).
 
 #### Regenerar a cadência
 
@@ -158,7 +164,7 @@ A seção **[!UICONTROL Configurações]** controla como o Fluxo de Trabalho de 
 1. Selecione os dias da semana em que os emails podem ser enviados. Para evitar envios no fim de semana, selecione apenas os dias da semana em vez de usar uma configuração **[!UICONTROL Ignorar fins de semana]** separada.
 1. Escolha se deseja enviar durante as horas mais ativas de cada cliente potencial.
 1. Para interromper pontos de contato de acompanhamento automaticamente depois que um cliente potencial marcar uma reunião, ative a **[!UICONTROL Pausa da Reserva de Reunião]**.
-1. Escolha se deseja usar o fuso horário de cada cliente potencial ou o **[!UICONTROL Fuso Horário]** do Fluxo de Trabalho de Saída para o tempo de envio. Se você usar o fuso horário do Fluxo de trabalho de saída, confirme se ele corresponde ao seu público-alvo.
+1. Escolha se deseja usar o fuso horário de cada cliente potencial ou o **[!UICONTROL Fuso Horário]** do Fluxo de Trabalho de Saída para enviar horários. Se você usar o fuso horário do Fluxo de trabalho de saída, confirme se ele corresponde ao seu público-alvo.
 1. Em **[!UICONTROL Permissões]**, mantenha **[!UICONTROL Privado]** (o padrão) ou selecione **[!UICONTROL Compartilhado com todos]**. Para obter detalhes, consulte [Compartilhar um Fluxo de Trabalho de Saída](#share-an-outbound-workflow).
 1. Selecione **[!UICONTROL Salvar e adicionar clientes potenciais]** para abrir o modo de exibição de seleção de clientes potenciais.
 
@@ -178,6 +184,11 @@ Você também pode adicionar leads a um Fluxo de Trabalho de Saída existente de
 
 1. Ajuste os filtros aqui se precisar expandir ou restringir a lista.
 1. Selecione prospetos usando as caixas de seleção.
+
+   Use a caixa de seleção Selecionar tudo para selecionar clientes potenciais em massa. Para selecionar uma faixa, selecione um cliente potencial, mantenha pressionada a tecla Shift e selecione outro para incluir os clientes potenciais elegíveis entre eles na ordem da lista atual.
+
+   Verifique a contagem selecionada antes de continuar. Você pode desmarcar clientes potenciais individuais ou desmarcar a seleção. Sua seleção é mantida à medida que você rola a tela ou navega pela mesma lista e é transferida para **[!UICONTROL Pontos de contato de revisão]**. Clientes potenciais inelegíveis permanecem indisponíveis, com o motivo mostrado.
+
 1. Para iniciar a geração de email por cliente potencial, selecione **[!UICONTROL Próximo: Pontos de contato de revisão]**.
 
 A IA gera um email personalizado para cada cliente potencial selecionado e ponto de contato de email. Os pontos de contato de telefone e do LinkedIn In InMail permanecem como etapas programadas. Para continuar trabalhando durante a geração, selecione **[!UICONTROL Notificar quando estiver pronto]**.
@@ -186,7 +197,7 @@ Para cada prospecto, a IA combina o prompt do ponto de contato com dados de pess
 
 Os emails gerados usam quaisquer dados adicionais salvos em relação a um cliente potencial, incluindo [campos personalizados importados com o cliente potencial](prospects.md#build-your-prospect-list), portanto, os rascunhos são mais relevantes. Não há lista fixa de campos compatíveis, e os campos novos ou personalizados funcionam sem configuração extra. A IA usa esses dados quando são relevantes; se um cliente potencial não tiver dados extras, a geração de email funcionará como antes.
 
-Os emails também podem ser gerados no idioma do cliente potencial, com saudações corretas, frases naturais e tom de negócios apropriado. Os idiomas suportados incluem francês, alemão, espanhol e muito mais.
+Os emails também podem ser gerados no idioma do cliente potencial, com saudações corretas, frases naturais e tom comercial. Os idiomas suportados incluem francês, alemão, espanhol e muito mais.
 
 ## Revisar e refinar emails gerados
 
@@ -195,9 +206,9 @@ Quando a geração termina, a exibição detalhada do Fluxo de trabalho de saíd
 Antes de um rascunho aparecer para revisão, o [!DNL Marketo Qualifier] o verifica em relação às diretrizes de qualidade. Se for curto, o rascunho será reescrito usando o feedback específico e verificado novamente. As mesmas diretrizes informam o primeiro rascunho, para que a maioria dos emails atenda a eles na primeira aprovação. As verificações asseguram que:
 
 * O corpo do email contém apenas a mensagem para o cliente potencial, sem notas internas, raciocínio ou referências de origem.
-* Uma solicitação de reunião é exibida somente quando o seu calendário está conectado em [Configurações de perfil](profile-settings.md), um link de reserva está disponível e o prompt do ponto de contato solicita uma solicitação de reunião.
+* Uma solicitação de reunião é exibida somente quando seu calendário está conectado em [Configurações de perfil](profile-settings.md#calendar-configuration) e o prompt do ponto de contato solicita uma solicitação de reunião.
 * As listas com marcadores estão formatadas corretamente.
-* O email evita padrões comuns de som de IA, incluindo traços eme, listas de três usados para ritmo, frases &quot;não apenas X, mas Y&quot; e cliques excessivamente usados.
+* O email evita padrões de som de IA, incluindo traços eme, listas de três, frases &quot;não apenas X, mas Y&quot; e cliques.
 
 Você ainda revisa, edita e aprova cada email antes que ele seja enviado. O raciocínio, as edições diretas e a **[!UICONTROL Geração com IA]** funcionam como antes.
 
@@ -210,7 +221,7 @@ Você ainda revisa, edita e aprova cada email antes que ele seja enviado. O raci
 
 ### Leia o raciocínio sobre IA
 
-Para cada email gerado, o **[!UICONTROL Raciocínio]** explica como a IA criou essa mensagem, incluindo sinais, atributos e fontes que moldaram o conteúdo e o call to action. Revise essas informações e valide a personalização antes de aprovar.
+Para cada email gerado, o **[!UICONTROL Raciocínio]** explica como a IA criou essa mensagem, incluindo sinais, atributos e fontes. Revise essas informações e valide a personalização antes de aprovar.
 
 ### Editar emails diretamente
 
@@ -241,8 +252,13 @@ Para alterações estruturais ou de ênfase, use **[!UICONTROL Gerar com IA]**. 
 
 A aprovação ativa a cadência de um cliente potencial. O sistema não envia emails para um cliente potencial até que você os aprove e inscreva.
 
-1. Na lista de prospetos à esquerda, selecione os prospetos cujos emails você analisou e estão prontos para envio.
+1. Em **[!UICONTROL Pontos de contato de revisão]**, selecione os prospetos cujos emails você revisou e estão prontos para envio.
+
+   Use caixas de seleção individuais ou a caixa de seleção Selecionar tudo. Marque a contagem selecionada, desmarque os clientes potenciais que não estão prontos para aprovar ou desmarque a seleção e comece novamente.
+
 1. Selecione **[!UICONTROL Aprovar e inscrever clientes potenciais]** no canto inferior direito.
+
+A seleção de clientes potenciais não aprova seus emails ou envia programas de divulgação. Os requisitos de aprovação e qualificação se aplicam a seleções em massa, assim como a clientes potenciais individuais.
 
 Os emails aprovados são enviados de acordo com os dias selecionados, a janela de envio, a opção de horas ativas e a configuração de fuso horário do Fluxo de trabalho de saída. Um ponto de contato com atraso zero envia imediatamente; todos os outros pontos de contato seguem seu atraso configurado. Os clientes potenciais não aprovados permanecem em **[!UICONTROL Pronto para Revisão]**.
 
@@ -254,18 +270,18 @@ Cada Fluxo de Trabalho de Saída tem uma configuração **[!UICONTROL Permissõe
 >
 >O compartilhamento é permanente. Depois que um Fluxo de Trabalho de Saída é definido como **[!UICONTROL Compartilhado com todos]**, ele não pode ser alterado novamente para **[!UICONTROL Particular]**.
 
-Em um Fluxo de trabalho de saída compartilhado, os colegas de equipe podem inscrever seus próprios prospetos. Cada pessoa pode gerenciar ou pausar somente os clientes potenciais aos quais se inscreveu, inclusive ao usar ações em massa. Somente o proprietário do Fluxo de trabalho de saída pode editar configurações no nível do plano, como a janela de envio e o fuso horário. Essas configurações são somente leitura para colegas de equipe. Para alterar pontos de contato em um Fluxo de trabalho de saída em execução, duplique-o e edite a cópia.
+Em um Fluxo de trabalho de saída compartilhado, os colegas de equipe podem inscrever seus próprios prospetos. Cada pessoa pode gerenciar ou pausar somente os clientes potenciais aos quais se inscreveu, inclusive ao usar ações em massa. Somente o proprietário do Fluxo de trabalho de saída pode editar configurações no nível do plano, como a janela de envio e o fuso horário. Essas configurações são somente leitura para outros usuários. Para alterar pontos de contato em um Fluxo de trabalho de saída em execução, duplique-o e edite a cópia.
 
-Ao inscrever prospetos em um Fluxo de trabalho de saída compartilhado, escolha se o email é enviado como o proprietário do fluxo de trabalho ou como cada representante atribuído do lead.
+Ao inscrever prospetos em um Fluxo de trabalho de saída compartilhado, escolha se o email é enviado como administrador do fluxo de trabalho ou como representante atribuído de cada lead.
 
 Use esses filtros para manter o foco dos fluxos de trabalho de saída e resultados compartilhados:
 
-* Em **[!UICONTROL Clientes Potenciais Envolvidos]** e **[!UICONTROL Desempenho]**, use **[!UICONTROL Inscrito por]** para filtrar clientes potenciais pela pessoa que os inscreveu. O filtro assume como padrão os clientes potenciais aos quais você se inscreveu.
+* Em **[!UICONTROL Clientes Potenciais Envolvidos]** e **[!UICONTROL Desempenho]**, use **[!UICONTROL Inscrito por]** para filtrar clientes potenciais pelo usuário que os inscreveu. O filtro assume como padrão os clientes potenciais aos quais você se inscreveu.
 * Na guia **[!UICONTROL Procurar]**, use o filtro de compartilhamento para selecionar **[!UICONTROL Compartilhado(s) por mim]**, **[!UICONTROL Compartilhado(s) comigo]**, **[!UICONTROL Particular]** ou **[!UICONTROL Todos]**.
 
 ## Revisar e enviar respostas de rascunho da IA
 
-Quando um cliente potencial responde a um email de Fluxo de Trabalho de Saída, você pode revisar, editar e enviar uma resposta de rascunho de IA diretamente da exibição **[!UICONTROL Clientes potenciais envolvidos]** do fluxo de trabalho, sem alternar para Tarefas. Para saber como o rascunho usa o contexto da conversa e quais mensagens precisam de uma resposta pessoal, consulte [Responder a um cliente potencial com uma sugestão de agente](tasks.md#reply-to-a-prospect-with-an-agent-suggestion).
+Quando um cliente potencial responde a um email de Fluxo de Trabalho de Saída, você pode revisar, editar e enviar uma resposta de rascunho de IA a partir da exibição **[!UICONTROL Clientes potenciais envolvidos]** do fluxo de trabalho, sem alternar para Tarefas. Para saber como o rascunho usa o contexto da conversa e quais mensagens precisam de uma resposta pessoal, consulte [Responder a um cliente potencial com uma sugestão de agente](tasks.md#reply-to-a-prospect-with-an-agent-suggestion).
 
 1. Abra o Fluxo de Trabalho de Saída e selecione **[!UICONTROL Prospetos envolvidos]**.
 1. Selecione a **[!UICONTROL resposta de rascunho de IA para revisar a marca]** ao lado de um cliente potencial.
@@ -280,7 +296,7 @@ Quando um cliente potencial responde a um email de Fluxo de Trabalho de Saída, 
 
 Para abrir a conversa por email completa, selecione **[!UICONTROL Exibir thread]**.
 
-Cada rascunho mostra seu status: **[!UICONTROL Revisão pendente]**, **[!UICONTROL Enviado]**, **[!UICONTROL Rejeitado]** ou **[!UICONTROL Cancelado]**. Somente o proprietário do cliente potencial pode aprovar ou rejeitar um rascunho. Se um rascunho não puder ser ativado, os botões não estarão disponíveis e uma mensagem explicará o motivo.
+Cada rascunho mostra seu status: **[!UICONTROL Revisão pendente]**, **[!UICONTROL Enviado]**, **[!UICONTROL Rejeitado]** ou **[!UICONTROL Cancelado]**. Somente o proprietário atribuído do cliente potencial pode aprovar ou rejeitar um rascunho. Se um rascunho não puder ser ativado, os botões não estarão disponíveis e uma mensagem explicará o motivo.
 
 ## Tratamento de respostas fora do escritório
 
@@ -291,7 +307,7 @@ Quando um cliente potencial responde com uma mensagem de ausência temporária, 
 
 ### Solicitações de recusa em respostas
 
-Quando um cliente potencial responde com uma solicitação clara para parar de receber emails, como &quot;pare de enviar emails para mim&quot;, &quot;cancelar inscrição&quot;, &quot;remover-me da lista&quot; ou &quot;me tirar da lista&quot;, o [!DNL Marketo Qualifier] marca automaticamente o cliente potencial como recusa. Este é o mesmo status e selo **[!UICONTROL Recusado]** que selecionar o link para opção de não participação, e nenhum outro ponto de contato será enviado. Qualquer atualização de status do CRM configurada funciona da mesma maneira que em um link para opção de não participação.
+Quando um cliente potencial solicita que o recebimento de email seja interrompido, [!DNL Marketo Qualifier] marca automaticamente o cliente potencial como recusa. Este status é o mesmo status e selo de **[!UICONTROL Recusa]** que a seleção do link para opção de não participação, e nenhum outro ponto de contato é enviado. Qualquer atualização de status do CRM configurada funciona da mesma maneira que em um link para opção de não participação.
 
 Somente limpar a contagem de solicitações. Por exemplo, &quot;Não sou a pessoa certa&quot; ou &quot;não no momento&quot; é tratado como qualquer outra resposta, não como um opt-out. Nenhuma configuração é necessária; os recusas de resposta funcionam juntamente com o link de recusa configurado em [Configurações de administração](admin-settings.md#configure-global-email-opt-out).
 
@@ -313,13 +329,19 @@ A [Caixa de Saída de Email](email-outbox.md) lista os emails automatizados envi
 
 ## Reserva de reunião
 
-Ao conectar o calendário, o Marketo Qualifier gera um link de reserva pessoal que os clientes potenciais podem usar para agendar horas com você.
+A sua página de reserva pessoal no [!DNL Adobe Marketo Qualifier] permite que os clientes potenciais agendem horas com você usando horários abertos do seu calendário conectado do Outlook ou Google. Os horários aparecem no próprio fuso horário do cliente potencial.
 
-* **Links de reserva**—Configure a conexão e a disponibilidade do calendário nas [Configurações de perfil](profile-settings.md). Adicione o link de reserva à sua assinatura de email para que ele apareça em emails de saída.
-* **Posicionamento de cadência** — o Marketo Qualifier insere seu link de reserva em pontos relevantes em uma cadência. Você pode alterar sua disposição.
+* **Links de reserva**—Conecte seu calendário e defina sua disponibilidade em [Configurações de perfil](profile-settings.md#calendar-configuration). O Marketo Qualifier cria seu link de reserva e o adiciona aos emails de saída do fluxo de trabalho. Não é necessário criar, colar ou manter um URL de programação.
+* **Posicionamento de cadência** — o Marketo Qualifier insere seu link de reserva em pontos relevantes em uma cadência. Para fazer isso sozinho, selecione **[!UICONTROL Reserva de reunião]** no editor de email e insira o texto do seu link, ou deixe-o vazio para mostrar **[!UICONTROL Reservar uma reunião]**.
 * **Pausa de Reserva** — Quando um cliente potencial registra uma reunião, a **[!UICONTROL Pausa de Reserva de Reunião]** interrompe as acompanhamentos adicionais. Consulte [Etapa 4: definir configurações de Fluxo de Trabalho de Saída](#step-4-configure-outbound-workflow-settings).
 
-Acompanhe os resultados da reserva na página [Desempenho de saída](performance.md).
+Os clientes potenciais inserem seus detalhes em um formulário de reserva curta e escolhem um horário disponível. Os detalhes do formulário são salvos no cliente potencial no Marketo Qualifier e enviados para [!DNL Marketo Engage]. Após a reserva, o cliente potencial recebe o email de confirmação configurado em seu perfil. Você pode incluir um link de reunião do Microsoft Teams na confirmação.
+
+Seu link de reserva funciona onde quer que seja compartilhado. Se um cliente potencial encaminhar seu email e um colega reservar por meio do link, a reunião será reservada com você e contada por você.
+
+Cada reserva é registrada e vinculada ao workflow de saída e ao representante por trás dela. A lista de reuniões reservadas reúne o cliente potencial, a data e hora da reunião e o representante. Rastrear **[!UICONTROL Reuniões marcadas]** na página [Desempenho de saída](performance.md#meetings-booked).
+
+As reuniões reservadas também são gravadas na pessoa correspondente no Marketo Engage por meio da [sincronização de atividade](integrations.md#configure-activity-sync-outbound-mapping).
 
 ## Práticas recomendadas para fluxos de trabalho de saída
 
